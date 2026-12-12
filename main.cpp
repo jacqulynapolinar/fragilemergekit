@@ -30,6 +30,18 @@ void reverse_digits() {
     (void)reversed;
 }
 
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
+
+void absolute_diff() {
+    int a = 41, b = 90;
+    int diff = (a > b) ? (a - b) : (b - a);
+    (void)diff;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void verdant_ripple();
 extern "C" void calm_orbit();
@@ -39,7 +51,10 @@ int main() {
     double_value();
     merge_text();
     reverse_digits();
+    square_value();
+    absolute_diff();
     verdant_ripple();
     calm_orbit();
+    return subtle_thicket();
     return subtle_thicket();
 }
