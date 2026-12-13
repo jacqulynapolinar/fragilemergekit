@@ -19,15 +19,30 @@ void absolute_diff() {
     (void)diff;
 }
 
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+void merge_text() {
+    std::string a = "quiet";
+    std::string b = "stone";
+    std::string joined = a + "_" + b;
+    (void)joined;
+}
+
 extern "C" int subtle_thicket();
-extern "C" void ivory_signal();
-extern "C" void serene_marble();
+extern "C" void silver_prism();
+extern "C" void mellow_meadow();
 
 int main() {
     min_of_two();
     square_value();
     absolute_diff();
-    ivory_signal();
-    serene_marble();
+    double_value();
+    merge_text();
+    silver_prism();
+    mellow_meadow();
     return subtle_thicket();
 }
