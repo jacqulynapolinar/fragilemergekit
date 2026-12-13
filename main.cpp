@@ -19,12 +19,6 @@ void absolute_diff() {
     (void)diff;
 }
 
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
-}
-
 void merge_text() {
     std::string a = "quiet";
     std::string b = "stone";
@@ -33,16 +27,17 @@ void merge_text() {
 }
 
 extern "C" int subtle_thicket();
-extern "C" void silver_prism();
-extern "C" void mellow_meadow();
+extern "C" void lunar_orbit();
+extern "C" void ivory_canyon();
+extern "C" void gentle_canyon();
 
 int main() {
     min_of_two();
     square_value();
     absolute_diff();
-    double_value();
     merge_text();
-    silver_prism();
-    mellow_meadow();
+    lunar_orbit();
+    ivory_canyon();
+    gentle_canyon();
     return subtle_thicket();
 }
