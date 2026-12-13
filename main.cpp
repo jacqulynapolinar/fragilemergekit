@@ -7,13 +7,6 @@ void min_of_two() {
     (void)m;
 }
 
-void merge_text() {
-    std::string a = "quiet";
-    std::string b = "stone";
-    std::string joined = a + "_" + b;
-    (void)joined;
-}
-
 void square_value() {
     int x = 12;
     int square = x * x;
@@ -27,17 +20,14 @@ void absolute_diff() {
 }
 
 extern "C" int subtle_thicket();
-extern "C" void verdant_ripple();
-extern "C" void calm_orbit();
+extern "C" void ivory_signal();
+extern "C" void serene_marble();
 
 int main() {
     min_of_two();
-    merge_text();
     square_value();
     absolute_diff();
-    verdant_ripple();
-    calm_orbit();
-    return subtle_thicket();
-    return subtle_thicket();
+    ivory_signal();
+    serene_marble();
     return subtle_thicket();
 }
