@@ -26,18 +26,34 @@ void merge_text() {
     (void)joined;
 }
 
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+void reverse_digits() {
+    int n = 12345;
+    int reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + (n % 10);
+        n /= 10;
+    }
+    (void)reversed;
+}
+
 extern "C" int subtle_thicket();
-extern "C" void lunar_orbit();
-extern "C" void ivory_canyon();
-extern "C" void gentle_canyon();
+extern "C" void mellow_beacon();
+extern "C" void radiant_signal();
 
 int main() {
     min_of_two();
     square_value();
     absolute_diff();
     merge_text();
-    lunar_orbit();
-    ivory_canyon();
-    gentle_canyon();
+    double_value();
+    reverse_digits();
+    mellow_beacon();
+    radiant_signal();
     return subtle_thicket();
 }
