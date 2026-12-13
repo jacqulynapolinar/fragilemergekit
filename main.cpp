@@ -26,12 +26,6 @@ void merge_text() {
     (void)joined;
 }
 
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
-}
-
 void reverse_digits() {
     int n = 12345;
     int reversed = 0;
@@ -43,17 +37,20 @@ void reverse_digits() {
 }
 
 extern "C" int subtle_thicket();
-extern "C" void mellow_beacon();
-extern "C" void radiant_signal();
+extern "C" void radiant_willow();
+extern "C" void ivory_willow();
+extern "C" void eager_cove();
+extern "C" void brisk_kite();
 
 int main() {
     min_of_two();
     square_value();
     absolute_diff();
     merge_text();
-    double_value();
     reverse_digits();
-    mellow_beacon();
-    radiant_signal();
+    radiant_willow();
+    ivory_willow();
+    eager_cove();
+    brisk_kite();
     return subtle_thicket();
 }
