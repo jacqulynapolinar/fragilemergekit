@@ -26,16 +26,6 @@ void merge_text() {
     (void)joined;
 }
 
-void reverse_digits() {
-    int n = 12345;
-    int reversed = 0;
-    while (n > 0) {
-        reversed = reversed * 10 + (n % 10);
-        n /= 10;
-    }
-    (void)reversed;
-}
-
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -47,11 +37,11 @@ int main() {
     square_value();
     absolute_diff();
     merge_text();
-    reverse_digits();
     radiant_willow();
     ivory_willow();
     eager_cove();
     brisk_kite();
+    return subtle_thicket();
     return subtle_thicket();
     return subtle_thicket();
     return subtle_thicket();
