@@ -26,12 +26,6 @@ void merge_text() {
     (void)joined;
 }
 
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
-}
-
 void reverse_digits() {
     int n = 12345;
     int reversed = 0;
@@ -53,12 +47,12 @@ int main() {
     square_value();
     absolute_diff();
     merge_text();
-    double_value();
     reverse_digits();
     radiant_willow();
     ivory_willow();
     eager_cove();
     brisk_kite();
+    return subtle_thicket();
     return subtle_thicket();
     return subtle_thicket();
     return subtle_thicket();
