@@ -58,6 +58,33 @@ void compute_odd_parity_word() {
     (void)result;
 }
 
+void classify_abundant_number() {
+    int n = 945;
+    int divisor_sum = 0;
+    for (int d = 1; d < n; ++d) {
+        if (n % d == 0) divisor_sum += d;
+    }
+    bool abundant = divisor_sum > n;
+    int abundance = divisor_sum - n;
+    (void)abundant;
+    (void)abundance;
+}
+
+void make_change_min_coins_dp() {
+    std::vector<int> denominations = {1, 3, 4, 7};
+    int target = 29;
+    const int unreachable = 1000;
+    std::vector<int> best(static_cast<std::size_t>(target + 1), unreachable);
+    best[0] = 0;
+    for (int value = 1; value <= target; ++value) {
+        for (int coin : denominations) {
+            if (coin <= value && best[value - coin] + 1 < best[value]) best[value] = best[value - coin] + 1;
+        }
+    }
+    int result = best[target];
+    (void)result;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -71,6 +98,8 @@ int main() {
     merge_text();
     simulate_go_back_n_losses();
     compute_odd_parity_word();
+    classify_abundant_number();
+    make_change_min_coins_dp();
     radiant_willow();
     ivory_willow();
     eager_cove();
