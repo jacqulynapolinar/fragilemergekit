@@ -85,6 +85,39 @@ void make_change_min_coins_dp() {
     (void)result;
 }
 
+void upper_bound_count_leq() {
+    int data[11] = {4, 4, 6, 8, 8, 8, 10, 13, 13, 15, 20};
+    int limits[3] = {8, 3, 20};
+    int counts[3] = {0, 0, 0};
+    for (int t = 0; t < 3; ++t) {
+        int lo = 0, hi = 11;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (data[mid] <= limits[t]) lo = mid + 1;
+            else hi = mid;
+        }
+        counts[t] = lo;
+    }
+    int combined = counts[0] * 100 + counts[1] * 10 + counts[2];
+    (void)combined;
+}
+
+void decode_manchester_bits() {
+    std::string signal = "01101001 0110";
+    std::string cleaned;
+    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
+    std::vector<int> bits;
+    int violations = 0;
+    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
+        if (cleaned[i] == cleaned[i + 1]) ++violations;
+        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
+    }
+    int ones = 0;
+    for (int b : bits) ones += b;
+    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
+    (void)result;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -100,6 +133,8 @@ int main() {
     compute_odd_parity_word();
     classify_abundant_number();
     make_change_min_coins_dp();
+    upper_bound_count_leq();
+    decode_manchester_bits();
     radiant_willow();
     ivory_willow();
     eager_cove();
