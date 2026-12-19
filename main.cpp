@@ -118,6 +118,32 @@ void decode_manchester_bits() {
     (void)result;
 }
 
+void pancake_prefix_max_index() {
+    std::vector<int> cakes = {2, 7, 5, 9, 1, 8, 3};
+    std::vector<int> prefix_max_positions;
+    for (std::size_t len = 1; len <= cakes.size(); ++len) {
+        std::size_t best = 0;
+        for (std::size_t i = 1; i < len; ++i)
+            if (cakes[i] > cakes[best]) best = i;
+        prefix_max_positions.push_back(static_cast<int>(best));
+    }
+    int position_changes = 0;
+    for (std::size_t i = 1; i < prefix_max_positions.size(); ++i)
+        if (prefix_max_positions[i] != prefix_max_positions[i - 1]) ++position_changes;
+    (void)position_changes;
+}
+
+void sum_geometric_series_fraction() {
+    double ratio = 0.5, term = 3.0, sum = 0.0;
+    for (int i = 0; i < 40; ++i) {
+        sum += term;
+        term *= ratio;
+    }
+    double closed = 3.0 / (1.0 - ratio);
+    (void)sum;
+    (void)closed;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -135,6 +161,8 @@ int main() {
     make_change_min_coins_dp();
     upper_bound_count_leq();
     decode_manchester_bits();
+    pancake_prefix_max_index();
+    sum_geometric_series_fraction();
     radiant_willow();
     ivory_willow();
     eager_cove();
