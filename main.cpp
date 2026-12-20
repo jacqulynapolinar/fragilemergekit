@@ -48,16 +48,6 @@ void simulate_go_back_n_losses() {
     (void)result;
 }
 
-void compute_odd_parity_word() {
-    unsigned int word = 0x0F0F1234u;
-    int ones = 0;
-    for (int bit = 0; bit < 32; ++bit) {
-        ones += static_cast<int>((word >> bit) & 1u);
-    }
-    int result = (ones % 2 == 0) ? 1 : 0;
-    (void)result;
-}
-
 void classify_abundant_number() {
     int n = 945;
     int divisor_sum = 0;
@@ -156,7 +146,6 @@ int main() {
     absolute_diff();
     merge_text();
     simulate_go_back_n_losses();
-    compute_odd_parity_word();
     classify_abundant_number();
     make_change_min_coins_dp();
     upper_bound_count_leq();
