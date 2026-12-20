@@ -92,22 +92,6 @@ void upper_bound_count_leq() {
     (void)combined;
 }
 
-void decode_manchester_bits() {
-    std::string signal = "01101001 0110";
-    std::string cleaned;
-    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
-    std::vector<int> bits;
-    int violations = 0;
-    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
-        if (cleaned[i] == cleaned[i + 1]) ++violations;
-        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
-    }
-    int ones = 0;
-    for (int b : bits) ones += b;
-    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
-    (void)result;
-}
-
 void pancake_prefix_max_index() {
     std::vector<int> cakes = {2, 7, 5, 9, 1, 8, 3};
     std::vector<int> prefix_max_positions;
@@ -149,7 +133,6 @@ int main() {
     classify_abundant_number();
     make_change_min_coins_dp();
     upper_bound_count_leq();
-    decode_manchester_bits();
     pancake_prefix_max_index();
     sum_geometric_series_fraction();
     radiant_willow();
