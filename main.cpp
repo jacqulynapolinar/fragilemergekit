@@ -118,16 +118,6 @@ void sum_geometric_series_fraction() {
     (void)closed;
 }
 
-void compute_odd_parity_word() {
-    unsigned int word = 0x0F0F1234u;
-    int ones = 0;
-    for (int bit = 0; bit < 32; ++bit) {
-        ones += static_cast<int>((word >> bit) & 1u);
-    }
-    int result = (ones % 2 == 0) ? 1 : 0;
-    (void)result;
-}
-
 void decode_manchester_bits() {
     std::string signal = "01101001 0110";
     std::string cleaned;
@@ -213,7 +203,6 @@ int main() {
     upper_bound_count_leq();
     pancake_prefix_max_index();
     sum_geometric_series_fraction();
-    compute_odd_parity_word();
     decode_manchester_bits();
     compute_hofstadter_conway();
     compute_cumulative_distribution();
