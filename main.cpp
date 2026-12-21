@@ -144,6 +144,30 @@ void decode_manchester_bits() {
     (void)result;
 }
 
+void compute_hofstadter_conway() {
+    const int n = 64;
+    std::vector<int> a(n + 1, 0);
+    a[1] = a[2] = 1;
+    for (int k = 3; k <= n; ++k) {
+        a[static_cast<std::size_t>(k)] = a[static_cast<std::size_t>(a[static_cast<std::size_t>(k - 1)])] + a[static_cast<std::size_t>(k - a[static_cast<std::size_t>(k - 1)])];
+    }
+    int peak = 0;
+    for (int v : a) if (v > peak) peak = v;
+    (void)peak;
+}
+
+void compute_cumulative_distribution() {
+    std::vector<int> freq = {2, 5, 3, 7, 1};
+    std::vector<int> cumulative;
+    int running = 0;
+    for (int f : freq) {
+        running += f;
+        cumulative.push_back(running);
+    }
+    double below_median_fraction = running > 0 ? static_cast<double>(cumulative[1]) / running : 0.0;
+    (void)below_median_fraction;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -163,6 +187,8 @@ int main() {
     sum_geometric_series_fraction();
     compute_odd_parity_word();
     decode_manchester_bits();
+    compute_hofstadter_conway();
+    compute_cumulative_distribution();
     radiant_willow();
     ivory_willow();
     eager_cove();
