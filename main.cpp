@@ -168,6 +168,34 @@ void compute_cumulative_distribution() {
     (void)below_median_fraction;
 }
 
+void generate_perrin_sequence() {
+    long long p0 = 3, p1 = 0, p2 = 2;
+    int n = 30;
+    for (int i = 3; i <= n; ++i) {
+        long long p3 = p0 + p1;
+        p0 = p1;
+        p1 = p2;
+        p2 = p3;
+    }
+    bool divides_index_claim = (n > 1 && p2 % n == 0);
+    (void)p2;
+    (void)divides_index_claim;
+}
+
+void convert_decimal_to_base_seven() {
+    int n = 2401 * 3 + 17;
+    std::string septenary;
+    int digit_sum = 0;
+    do {
+        int d = n % 7;
+        digit_sum += d;
+        septenary.insert(0, 1, static_cast<char>('0' + d));
+        n /= 7;
+    } while (n != 0);
+    (void)septenary;
+    (void)digit_sum;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -189,6 +217,8 @@ int main() {
     decode_manchester_bits();
     compute_hofstadter_conway();
     compute_cumulative_distribution();
+    generate_perrin_sequence();
+    convert_decimal_to_base_seven();
     radiant_willow();
     ivory_willow();
     eager_cove();
