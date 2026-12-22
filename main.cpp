@@ -245,6 +245,28 @@ void zigzag_conversion_rows() {
     (void)zigzag;
 }
 
+void compute_crc8_bitwise() {
+    std::string data = "123456789";
+    unsigned int crc = 0u;
+    for (char ch : data) {
+        crc ^= static_cast<unsigned char>(ch);
+        for (int bit = 0; bit < 8; ++bit) {
+            crc = (crc & 0x80u) ? ((crc << 1) ^ 0x07u) : (crc << 1);
+            crc &= 0xFFu;
+        }
+    }
+    unsigned int result = crc;
+    (void)result;
+}
+
+void compute_dot_product_int() {
+    std::vector<long long> a = {2, -3, 5, 7};
+    std::vector<long long> b = {4, 1, -2, 3};
+    long long dot = 0;
+    for (std::size_t i = 0; i < a.size(); ++i) dot += a[i] * b[i];
+    (void)dot;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -271,6 +293,8 @@ int main() {
     sum_harmonic_series();
     cycle_sort_minimal_writes();
     zigzag_conversion_rows();
+    compute_crc8_bitwise();
+    compute_dot_product_int();
     radiant_willow();
     ivory_willow();
     eager_cove();
