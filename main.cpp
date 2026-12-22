@@ -204,6 +204,47 @@ void sum_harmonic_series() {
     (void)approx_log;
 }
 
+void cycle_sort_minimal_writes() {
+    std::vector<int> perm = {4, 5, 2, 1, 3, 6, 8, 7};
+    const std::size_t n = perm.size();
+    int writes = 0;
+    for (std::size_t start = 0; start + 1 < n; ++start) {
+        int item = perm[start];
+        std::size_t pos = start;
+        for (std::size_t i = start + 1; i < n; ++i) if (perm[i] < item) ++pos;
+        if (pos == start) continue;
+        while (item == perm[pos]) ++pos;
+        int t = perm[pos]; perm[pos] = item; item = t;
+        ++writes;
+        while (pos != start) {
+            pos = start;
+            for (std::size_t i = start + 1; i < n; ++i) if (perm[i] < item) ++pos;
+            while (item == perm[pos]) ++pos;
+            t = perm[pos]; perm[pos] = item; item = t;
+            ++writes;
+        }
+    }
+    (void)writes;
+}
+
+void zigzag_conversion_rows() {
+    std::string s = "PAYPALISHIRING";
+    int rows = 3;
+    std::vector<std::string> lines(static_cast<std::size_t>(rows));
+    int row = 0, step = 1;
+    for (char c : s) {
+        lines[static_cast<std::size_t>(row)].push_back(c);
+        if (rows > 1) {
+            if (row == 0) step = 1;
+            else if (row == rows - 1) step = -1;
+            row += step;
+        }
+    }
+    std::string zigzag;
+    for (const auto& line : lines) zigzag += line;
+    (void)zigzag;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -228,6 +269,8 @@ int main() {
     convert_decimal_to_base_seven();
     compute_odd_parity_word();
     sum_harmonic_series();
+    cycle_sort_minimal_writes();
+    zigzag_conversion_rows();
     radiant_willow();
     ivory_willow();
     eager_cove();
