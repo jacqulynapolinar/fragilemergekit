@@ -298,6 +298,39 @@ void smear_bits_downward() {
     (void)result;
 }
 
+void sieve_linear_prime_list() {
+    const int limit = 120;
+    std::vector<int> least(limit + 1, 0), primes;
+    for (int i = 2; i <= limit; ++i) {
+        if (least[static_cast<std::size_t>(i)] == 0) {
+            least[static_cast<std::size_t>(i)] = i;
+            primes.push_back(i);
+        }
+        for (int prime : primes) {
+            if (prime > least[static_cast<std::size_t>(i)] || i * prime > limit) break;
+            least[static_cast<std::size_t>(i * prime)] = prime;
+        }
+    }
+    std::size_t total = primes.size();
+    (void)total;
+}
+
+void longest_palindromic_subsequence_dp() {
+    std::string s = "bbbab";
+    const std::size_t n = s.size();
+    std::vector<std::vector<int>> dp(n, std::vector<int>(n, 0));
+    for (std::size_t i = 0; i < n; ++i) dp[i][i] = 1;
+    for (std::size_t len = 2; len <= n; ++len) {
+        for (std::size_t i = 0; i + len <= n; ++i) {
+            std::size_t j = i + len - 1;
+            if (s[i] == s[j]) dp[i][j] = (len == 2 ? 0 : dp[i + 1][j - 1]) + 2;
+            else dp[i][j] = dp[i + 1][j] > dp[i][j - 1] ? dp[i + 1][j] : dp[i][j - 1];
+        }
+    }
+    int lps = dp[0][n - 1];
+    (void)lps;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -328,6 +361,8 @@ int main() {
     compute_dot_product_int();
     sorted_set_union();
     smear_bits_downward();
+    sieve_linear_prime_list();
+    longest_palindromic_subsequence_dp();
     radiant_willow();
     ivory_willow();
     eager_cove();
