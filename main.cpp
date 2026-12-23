@@ -186,16 +186,6 @@ void convert_decimal_to_base_seven() {
     (void)digit_sum;
 }
 
-void compute_odd_parity_word() {
-    unsigned int word = 0x0F0F1234u;
-    int ones = 0;
-    for (int bit = 0; bit < 32; ++bit) {
-        ones += static_cast<int>((word >> bit) & 1u);
-    }
-    int result = (ones % 2 == 0) ? 1 : 0;
-    (void)result;
-}
-
 void sum_harmonic_series() {
     int n = 1000;
     double harmonic = 0.0;
@@ -353,7 +343,6 @@ int main() {
     compute_cumulative_distribution();
     generate_perrin_sequence();
     convert_decimal_to_base_seven();
-    compute_odd_parity_word();
     sum_harmonic_series();
     cycle_sort_minimal_writes();
     zigzag_conversion_rows();
