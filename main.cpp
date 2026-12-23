@@ -186,14 +186,6 @@ void convert_decimal_to_base_seven() {
     (void)digit_sum;
 }
 
-void sum_harmonic_series() {
-    int n = 1000;
-    double harmonic = 0.0;
-    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
-    double approx_log = harmonic - 0.5772156649;
-    (void)approx_log;
-}
-
 void cycle_sort_minimal_writes() {
     std::vector<int> perm = {4, 5, 2, 1, 3, 6, 8, 7};
     const std::size_t n = perm.size();
@@ -343,7 +335,6 @@ int main() {
     compute_cumulative_distribution();
     generate_perrin_sequence();
     convert_decimal_to_base_seven();
-    sum_harmonic_series();
     cycle_sort_minimal_writes();
     zigzag_conversion_rows();
     compute_crc8_bitwise();
