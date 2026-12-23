@@ -267,6 +267,37 @@ void compute_dot_product_int() {
     (void)dot;
 }
 
+void sorted_set_union() {
+    int a[6] = {1, 3, 5, 7, 9, 11};
+    int b[5] = {2, 3, 6, 9, 12};
+    std::vector<int> result;
+    int i = 0, j = 0;
+    while (i < 6 && j < 5) {
+        if (a[i] < b[j]) result.push_back(a[i++]);
+        else if (b[j] < a[i]) result.push_back(b[j++]);
+        else { result.push_back(a[i++]); ++j; }
+    }
+    while (i < 6) result.push_back(a[i++]);
+    while (j < 5) result.push_back(b[j++]);
+    int union_size = static_cast<int>(result.size());
+    (void)union_size;
+}
+
+void smear_bits_downward() {
+    unsigned int value = 0x00020000u;
+    value |= value >> 1;
+    value |= value >> 2;
+    value |= value >> 4;
+    value |= value >> 8;
+    value |= value >> 16;
+    int filled = 0;
+    for (unsigned int v = value; v != 0u; v >>= 1) {
+        filled += static_cast<int>(v & 1u);
+    }
+    int result = filled;
+    (void)result;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -295,6 +326,8 @@ int main() {
     zigzag_conversion_rows();
     compute_crc8_bitwise();
     compute_dot_product_int();
+    sorted_set_union();
+    smear_bits_downward();
     radiant_willow();
     ivory_willow();
     eager_cove();
