@@ -313,6 +313,24 @@ void longest_palindromic_subsequence_dp() {
     (void)lps;
 }
 
+void compute_odd_parity_word() {
+    unsigned int word = 0x0F0F1234u;
+    int ones = 0;
+    for (int bit = 0; bit < 32; ++bit) {
+        ones += static_cast<int>((word >> bit) & 1u);
+    }
+    int result = (ones % 2 == 0) ? 1 : 0;
+    (void)result;
+}
+
+void sum_harmonic_series() {
+    int n = 1000;
+    double harmonic = 0.0;
+    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
+    double approx_log = harmonic - 0.5772156649;
+    (void)approx_log;
+}
+
 extern "C" int subtle_thicket();
 extern "C" void radiant_willow();
 extern "C" void ivory_willow();
@@ -343,6 +361,8 @@ int main() {
     smear_bits_downward();
     sieve_linear_prime_list();
     longest_palindromic_subsequence_dp();
+    compute_odd_parity_word();
+    sum_harmonic_series();
     radiant_willow();
     ivory_willow();
     eager_cove();
